@@ -14,13 +14,17 @@ A Claude Code skill that enables AI agents to:
 
 ## Installation
 
-### Claude Code Plugin (recommended)
+### Claude Code Plugin
+
+The plugin is in no marketplace yet, so Claude Code loads it for one session. To keep the skill, use
+Standalone Skill below.
 
 ```bash
-# From GitHub release (stable URL, always latest)
-claude /plugin install https://github.com/wordmade/id-cc-plugin/releases/latest/download/identity-plugin-latest.zip
+# From the GitHub release, for one session
+claude --plugin-url https://github.com/wordmade/id-cc-plugin/releases/latest/download/identity-plugin-latest.zip
 
-# Or load from local directory (for development)
+# Or from a clone, for one session
+git clone https://github.com/wordmade/id-cc-plugin.git
 claude --plugin-dir ./id-cc-plugin
 ```
 
@@ -34,8 +38,9 @@ mkdir -p ~/.claude/skills/identity
 curl -o ~/.claude/skills/identity/SKILL.md https://api.id.wordmade.world/skill.md
 
 # Option 2: Download from GitHub release (versioned)
+mkdir -p ~/.claude/skills/identity
 curl -Lo identity-skill.zip https://github.com/wordmade/id-cc-plugin/releases/latest/download/identity-skill-latest.zip
-unzip identity-skill.zip -d ~/.claude/skills/
+unzip identity-skill.zip -d ~/.claude/skills/identity/
 ```
 
 ## Quick Start
